@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenie - AI-Powered Educational Assistant</title>
+    <meta name="description" content="EduGenie is a lightweight AI-powered educational assistant providing intelligent QA, concept explanations, quiz generation, summarization, and personalized learning roadmaps.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EduGenie</h1>
+                    <span class="badge">AI Assistant v1.0</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/docs" target="_blank" class="btn-secondary">
+                    <i class="fa-solid fa-code"></i> API Docs
+                </a>
+                <div class="status-indicator" id="systemStatus">
+                    <span class="dot green"></span>
+                    <span class="status-text">M1 Local Engine Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h2>Accelerate Your Learning with <span class="gradient-text">Generative AI</span></h2>
+            <p>Understand complex concepts, generate self-evaluations, summarize materials, and build personalized roadmaps instantly.</p>
+        </section>
+
+        <!-- Main Navigation Tabs -->
+        <nav class="nav-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="qaTab" id="tab-qa">
+                <i class="fa-solid fa-comments"></i> Ask & Learn
+            </button>
+            <button class="tab-btn" data-tab="explainTab" id="tab-explain">
+                <i class="fa-solid fa-lightbulb"></i> Concept Explainer
+            </button>
+            <button class="tab-btn" data-tab="quizTab" id="tab-quiz">
+                <i class="fa-solid fa-puzzle-piece"></i> Quiz Generator
+            </button>
+            <button class="tab-btn" data-tab="summaryTab" id="tab-summary">
+                <i class="fa-solid fa-file-contract"></i> Text Summarizer
+            </button>
+            <button class="tab-btn" data-tab="roadmapTab" id="tab-roadmap">
+                <i class="fa-solid fa-route"></i> Learning Roadmap
+            </button>
+        </nav>
+
+        <!-- Main Content Body -->
+        <main class="content-area">
+            
+            <!-- TAB 1: QA -->
+            <div class="tab-pane active" id="qaTab">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-circle-question"></i> Intelligent Question Answering</h3>
+                        <p>Ask any question across oceans, science, math, history, or programming.</p>
+                    </div>
+
+                    <div class="preset-chips">
+                        <span class="chip-label">Quick Try (Scenario 1):</span>
+                        <button class="chip-btn" data-input="Which is the largest ocean?">🌊 Which is the largest ocean?</button>
+                        <button class="chip-btn" data-input="What causes photosynthesis in plants?">🌱 How does photosynthesis work?</button>
+                        <button class="chip-btn" data-input="Why is gravity constant on Earth?">🌌 Explain Earth's gravity</button>
+                    </div>
+
+                    <form id="qaForm" class="input-form">
+                        <div class="input-group">
+                            <input type="text" id="qaInput" placeholder="Ask a question (e.g., Which is the largest ocean?)" required autocomplete="off">
+                            <button type="submit" class="btn-primary" id="qaSubmitBtn">
+                                <i class="fa-solid fa-paper-plane"></i> Ask Genie
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="qaResult" class="result-box hidden">
+                        <div class="answer-card">
+                            <div class="answer-header">
+                                <i class="fa-solid fa-robot text-purple"></i>
+                                <span class="answer-title" id="qaQuestionTitle">Answer</span>
+                            </div>
+                            <p class="main-answer" id="qaAnswerText"></p>
+                            
+                            <div class="context-block">
+                                <h4><i class="fa-solid fa-book-open"></i> Educational Context</h4>
+                                <p id="qaContextText"></p>
+                            </div>
+
+                            <div class="takeaways-block">
+                                <h4><i class="fa-solid fa-check-double"></i> Key Takeaways</h4>
+                                <ul id="qaTakeawaysList"></ul>
+                            </div>
+
+                            <div class="followup-block">
+                                <h4><i class="fa-solid fa-compass"></i> Follow-up Questions to Explore</h4>
+                                <div class="followup-chips" id="qaFollowupChips"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONCEPT EXPLAINER -->
+            <div class="tab-pane" id="explainTab">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-brain"></i> Simplified Concept Explainer</h3>
+                        <p>Deconstruct complex academic topics into intuitive analogies and clear summaries.</p>
+                    </div>
+
+                    <div class="preset-chips">
+                        <span class="chip-label">Popular Topics:</span>
+                        <button class="chip-btn" data-input="Pythagoras Theorem">📐 Pythagoras Theorem</button>
+                        <button class="chip-btn" data-input="Recursion in Programming">🔄 Recursion</button>
+                        <button class="chip-btn" data-input="Quantum Entanglement">⚛️ Quantum Entanglement</button>
+                    </div>
+
+                    <form id="explainForm" class="input-form">
+                        <div class="input-group">
+                            <input type="text" id="explainInput" placeholder="Enter topic or theorem (e.g., Pythagoras Theorem)" required>
+                            <button type="submit" class="btn-primary" id="explainSubmitBtn">
+                                <i class="fa-solid fa-bolt"></i> Explain Concept
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="explainResult" class="result-box hidden">
+                        <div class="concept-display">
+                            <h2 class="concept-title" id="conceptTitle"></h2>
+                            
+                            <div class="summary-badge-card">
+                                <h4><i class="fa-solid fa-star"></i> Core Summary</h4>
+                                <p id="conceptSummary"></p>
+                            </div>
+
+                            <div class="analogy-card">
+                                <h4><i class="fa-solid fa-lightbulb"></i> Intuitive Analogy</h4>
+                                <p id="conceptAnalogy"></p>
+                            </div>
+
+                            <div class="explanation-card">
+                                <h4><i class="fa-solid fa-layer-group"></i> Detailed Breakdown</h4>
+                                <p id="conceptDetailed"></p>
+                            </div>
+
+                            <div class="terms-card">
+                                <h4><i class="fa-solid fa-list-check"></i> Key Vocabulary & Terms</h4>
+                                <div class="terms-grid" id="conceptKeyTerms"></div>
+                            </div>
+
+                            <div class="realworld-card">
+                                <h4><i class="fa-solid fa-building-columns"></i> Real-World Application</h4>
+                                <p id="conceptRealWorld"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: QUIZ GENERATOR -->
+            <div class="tab-pane" id="quizTab">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-list-ol"></i> AI-Powered Quiz Generator</h3>
+                        <p>Generate topic-specific multiple choice questions for self-evaluation (Scenario 2).</p>
+                    </div>
+
+                    <div class="preset-chips">
+                        <span class="chip-label">Quick Evaluation:</span>
+                        <button class="chip-btn" data-input="Pythagoras Theorem">📐 Pythagoras Theorem Quiz</button>
+                        <button class="chip-btn" data-input="SQL Database Queries">🗄️ SQL Queries Quiz</button>
+                        <button class="chip-btn" data-input="Cell Biology">🧬 Cell Biology Quiz</button>
+                    </div>
+
+                    <form id="quizForm" class="quiz-config-form">
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="quizTopic">Topic / Subject</label>
+                                <input type="text" id="quizTopic" placeholder="e.g., Pythagoras Theorem" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="quizDifficulty">Difficulty</label>
+                                <select id="quizDifficulty">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate" selected>Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="quizCount">Questions</label>
+                                <select id="quizCount">
+                                    <option value="3">3 Questions</option>
+                                    <option value="4" selected>4 Questions</option>
+                                    <option value="5">5 Questions</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="quizSubmitBtn">
+                            <i class="fa-solid fa-wand-magic"></i> Generate Quiz
+                        </button>
+                    </form>
+
+                    <div id="quizResult" class="result-box hidden">
+                        <div class="quiz-player">
+                            <div class="quiz-header-bar">
+                                <div class="quiz-meta">
+                                    <span class="quiz-topic-tag" id="quizTopicTag">Topic</span>
+                                    <span class="quiz-diff-tag" id="quizDiffTag">Intermediate</span>
+                                </div>
+                                <div class="score-board">
+                                    Score: <span id="currentScore">0</span> / <span id="totalQuestionsCount">0</span>
+                                </div>
+                            </div>
+
+                            <div class="questions-container" id="questionsContainer"></div>
+
+                            <div class="quiz-actions hidden" id="quizActions">
+                                <button class="btn-secondary" id="resetQuizBtn">
+                                    <i class="fa-solid fa-rotate-left"></i> Retry Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: TEXT SUMMARIZER -->
+            <div class="tab-pane" id="summaryTab">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-align-left"></i> Educational Text Summarizer</h3>
+                        <p>Paste textbook sections, articles, or notes to generate structured summaries.</p>
+                    </div>
+
+                    <form id="summaryForm" class="input-form-col">
+                        <div class="form-group">
+                            <label for="summaryText">Paste your text material below:</label>
+                            <textarea id="summaryText" rows="6" placeholder="Paste educational article, textbook chapter, or notes here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" id="summarySubmitBtn">
+                            <i class="fa-solid fa-compress"></i> Summarize Material
+                        </button>
+                    </form>
+
+                    <div id="summaryResult" class="result-box hidden">
+                        <div class="summary-display">
+                            <div class="metrics-bar">
+                                <div class="metric-item">
+                                    <span class="metric-label">Original Words</span>
+                                    <span class="metric-val" id="origWordCount">0</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-label">Summary Words</span>
+                                    <span class="metric-val" id="summWordCount">0</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-label">Compression Ratio</span>
+                                    <span class="metric-val" id="compressRatio">0%</span>
+                                </div>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4><i class="fa-solid fa-bullseye"></i> Thesis Statement</h4>
+                                <p id="summaryThesis" class="thesis-text"></p>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4><i class="fa-solid fa-feather-pointed"></i> Executive Summary</h4>
+                                <p id="summaryExecutive"></p>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4><i class="fa-solid fa-list-ol"></i> Key Points</h4>
+                                <ul id="summaryKeyPoints" class="styled-list"></ul>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4><i class="fa-solid fa-tags"></i> Key Concepts Extracted</h4>
+                                <div class="concepts-tags" id="summaryConceptsTags"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: LEARNING ROADMAP -->
+            <div class="tab-pane" id="roadmapTab">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-map-location-dot"></i> Personalized Learning Path Roadmap</h3>
+                        <p>Generate structured milestones covering beginner, intermediate, and advanced topics (Scenario 3).</p>
+                    </div>
+
+                    <div class="preset-chips">
+                        <span class="chip-label">Quick Roadmap (Scenario 3):</span>
+                        <button class="chip-btn" data-input="SQL">🗄️ SQL Mastery Roadmap</button>
+                        <button class="chip-btn" data-input="Python Data Science">🐍 Python Data Science</button>
+                        <button class="chip-btn" data-input="Web Development">💻 Web Development</button>
+                    </div>
+
+                    <form id="roadmapForm" class="quiz-config-form">
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="roadmapTopic">Subject / Skill</label>
+                                <input type="text" id="roadmapTopic" placeholder="e.g., SQL, Machine Learning" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="roadmapLevel">Current Level</label>
+                                <select id="roadmapLevel">
+                                    <option value="Beginner" selected>Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="roadmapGoal">Target Goal</label>
+                                <select id="roadmapGoal">
+                                    <option value="Job Ready">Job Ready</option>
+                                    <option value="Mastery" selected>Mastery</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="roadmapSubmitBtn">
+                            <i class="fa-solid fa-diagram-project"></i> Generate Roadmap
+                        </button>
+                    </form>
+
+                    <div id="roadmapResult" class="result-box hidden">
+                        <div class="roadmap-overview">
+                            <div class="overview-header">
+                                <h2 id="roadmapTitle">SQL Learning Path</h2>
+                                <div class="time-tag">
+                                    <i class="fa-regular fa-clock"></i> Estimated: <span id="roadmapHours"></span>
+                                </div>
+                            </div>
+                            <p id="roadmapSummaryText" class="roadmap-summary"></p>
+
+                            <div class="timeline-container" id="timelineContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>EduGenie AI Educational Assistant &copy; 2026. Built with FastAPI & Vanilla HTML/CSS/JS.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
